@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# Node & Frontend
+frontend/node_modules/
+frontend/.vite/
+frontend/dist/stats.html
+
+# Project data & Personal images
+backend/projects/
+backend/.cache/
+backend/models/*.pt
+backend/models/*.onnx
+*.pt
+*.onnx
+*.zip
+.last_project.txt
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.gemini/

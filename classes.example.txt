@@ -1,0 +1,17 @@
+# Example Classes File (one class per line)
+# You can replace this with any language characters, symbols, or object detection classes.
+# Examples:
+# For Latin OCR: a, b, c, d, 0, 1, 2...
+# For Arabic OCR: أ, ب, ت, ث, ج...
+# For Object Detection: person, car, dog, text_block, signature, stamp...
+
+text_line
+character
+vowel_mark
+punctuation
+number
+symbol
+signature
+stamp
+marginalia
+table
