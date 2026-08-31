@@ -53,10 +53,12 @@ export default function Toolbar() {
     startCropMode,
     cancelCropMode,
     rotateImage,
+    deleteImage,
     enhanceImage,
     resetImageToOriginal,
     currentImage
   } = useAnnotation();
+
 
 
   const [showAdjustments, setShowAdjustments] = useState(false);
@@ -301,11 +303,36 @@ export default function Toolbar() {
                 <Trash2 size={13} className="text-red-400" />
                 <span>Clear All Boxes</span>
               </button>
+
+              <div className="border-t border-[#22283a] my-1"></div>
+
+              <button
+                onClick={() => {
+                  if (currentImage) deleteImage(currentImage.id);
+                  setShowClearMenu(false);
+                }}
+                className="w-full text-left px-2.5 py-1.5 hover:bg-rose-500/20 text-rose-400 rounded-lg flex items-center gap-2 transition-colors text-xs font-semibold"
+              >
+                <Trash2 size={13} />
+                <span>Delete Image from Project</span>
+              </button>
             </div>
           )}
         </div>
 
+        {/* Delete Image Directly */}
+        <button
+          onClick={() => currentImage && deleteImage(currentImage.id)}
+          disabled={!currentImage}
+          className="flex items-center gap-1 px-2 py-1 bg-[#0a0c12] hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 disabled:opacity-30 rounded-md border border-[#1f2638] hover:border-rose-500/40 transition-all text-xs"
+          title="Delete current image from project"
+        >
+          <Trash2 size={13} className="text-rose-400" />
+          <span className="hidden md:inline font-medium">Delete Image</span>
+        </button>
+
         <div className="h-4 w-[1px] bg-[#1f2638] mx-1"></div>
+
 
         {/* Undo / Redo */}
         <button

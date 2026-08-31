@@ -125,7 +125,7 @@ export default function ImageList() {
               <div
                 key={img.id}
                 onClick={() => selectImage(images.findIndex(i => i.id === img.id))}
-                className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
+                className={`group p-2 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
                   isSelected
                     ? 'bg-[#1a2236] border-blue-500/60 shadow-lg shadow-blue-500/5 text-white'
                     : 'bg-[#0a0c12] border-[#1d2334] hover:bg-[#141926] text-slate-300'
@@ -152,10 +152,10 @@ export default function ImageList() {
                         e.stopPropagation();
                         deleteImage(img.id);
                       }}
-                      className="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded transition-all"
+                      className="p-1 text-slate-500 hover:text-rose-400 hover:bg-rose-500/20 rounded transition-all shrink-0"
                       title="Remove image from project"
                     >
-                      <Trash2 size={12} />
+                      <Trash2 size={13} />
                     </button>
                   </div>
                   
@@ -171,6 +171,7 @@ export default function ImageList() {
                 </div>
               </div>
             );
+
           })
         )}
       </div>
