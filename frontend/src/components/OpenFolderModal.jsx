@@ -60,20 +60,21 @@ export default function OpenFolderModal() {
           {/* Images Folder Path */}
           <div>
             <label className="block font-semibold text-slate-200 mb-1.5">
-              Images Folder Path (Required)
+              Folder Path (Images Folder OR Existing Project Folder)
             </label>
             <input
               type="text"
-              placeholder="e.g. D:\Datasets\AncientManuscripts or D:\Datasets\CarDetection\images"
+              placeholder="e.g. D:\MyImages or D:\Labeler\projects\Thaana_extracted_images"
               value={folderPath}
               onChange={(e) => setFolderPath(e.target.value)}
               required
               className="w-full bg-[#0a0c12] border border-[#20273a] rounded-xl px-3 py-2 text-slate-200 focus:outline-none focus:border-blue-500 font-mono"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
-              Supports .jpg, .png, .bmp, .webp, .tif. Scans folder recursively.
+            <p className="text-[11px] text-slate-400 mt-1">
+              Paste an image folder OR a previous project folder (contains project.json/annotations). Everything will be restored automatically!
             </p>
           </div>
+
 
           {/* Project / Language Name */}
           <div>

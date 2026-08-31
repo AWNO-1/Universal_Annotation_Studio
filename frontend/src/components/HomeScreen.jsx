@@ -46,11 +46,12 @@ export default function HomeScreen() {
 
   const handleResumeProject = async (p) => {
     try {
-      const res = await api.loadRecentProject(p.name);
+      const identifier = p.project_dir || p.id || p.name;
+      const res = await api.loadRecentProject(identifier);
       if (res && res.active) {
         setProject(res);
         setImages(res.images || []);
-        if (res.classes) setClasses(res.classes);
+        if (res.classes && res.classes.length > 0) setClasses(res.classes);
         if (res.images && res.images.length > 0) {
           selectImage(0, res.images);
         }
@@ -59,6 +60,7 @@ export default function HomeScreen() {
       alert(`Failed to load project: ${err.message}`);
     }
   };
+
 
   return (
     <div className="flex-1 h-full bg-[#0a0c12] flex items-center justify-center p-8 overflow-y-auto">
