@@ -698,6 +698,11 @@ export default function AnnotationCanvas() {
           <span className="text-slate-500">X:</span> {mouseImgCoords.x} <span className="text-slate-500">Y:</span> {mouseImgCoords.y}
         </div>
 
+        <div className="flex items-center gap-1.5 border-l border-slate-700 pl-3 text-slate-300">
+          <span className="text-slate-500">Total Boxes:</span>
+          <span className="font-bold text-sky-400">{annotations.length}</span>
+        </div>
+
         {singleSelectedBox && !isCropMode && (
           <div className="flex items-center gap-2 border-l border-slate-700 pl-3">
             <span className="text-slate-500">Box:</span>
@@ -713,6 +718,7 @@ export default function AnnotationCanvas() {
             <span>{selectedBoxIds.size} boxes selected</span>
           </div>
         )}
+
       </div>
     </div>
   );

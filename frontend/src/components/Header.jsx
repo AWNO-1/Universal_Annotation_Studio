@@ -20,6 +20,7 @@ export default function Header() {
     project,
     goToHome,
     currentImage,
+    annotations,
     modelStatus,
     saveStatus,
     saveCurrentAnnotations,
@@ -118,22 +119,30 @@ export default function Header() {
         {getStatusBadge()}
       </div>
 
-
-      {/* Center: Image & Save Status Indicator */}
+      {/* Center: Image Details & Boxes Count Indicator */}
       <div className="flex items-center gap-3">
         {currentImage && (
           <div className="flex items-center gap-2 text-xs">
-            <span className="text-slate-400 font-mono truncate max-w-[200px]" title={currentImage.filename}>
+            <span className="text-slate-300 font-mono font-medium truncate max-w-[200px]" title={currentImage.filename}>
               {currentImage.filename}
             </span>
             <span className="text-slate-600">•</span>
             <span className="text-slate-400 font-mono">
               {currentImage.width} × {currentImage.height}
             </span>
+            <span className="text-slate-600">•</span>
+            <span 
+              className="flex items-center gap-1.5 font-mono font-bold text-sky-300 bg-sky-500/15 border border-sky-500/30 px-2.5 py-0.5 rounded-lg shadow-sm"
+              title={`${annotations.length} bounding boxes on this image`}
+            >
+              <Layers size={13} className="text-sky-400" />
+              <span>{annotations.length} Boxes</span>
+            </span>
           </div>
         )}
 
         <div className="flex items-center gap-1.5 text-xs">
+
           {saveStatus === 'SAVING' && (
             <span className="text-amber-400 flex items-center gap-1 font-mono text-[11px]">
               <span className="animate-spin text-xs">⟳</span> Saving...
