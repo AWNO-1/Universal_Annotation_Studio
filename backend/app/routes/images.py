@@ -171,3 +171,78 @@ def reset_image_endpoint(image_id: str):
         }
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
+
+class RotateRequest(BaseModel):
+    angle: int = 90  # 90, 180, 270
+
+@router.post("/{image_id}/rotate")
+def rotate_image_endpoint(image_id: str, payload: RotateRequest):
+    """Rotate image clockwise by 90, 180, or 270 degrees and update bounding box annotations."""
+    img_info = _find_image_in_project(image_id)
+    img_path = Path(img_info["path"])
+    proj_dir = project_service.current_project_dir
+
+    if not proj_dir:
+        raise HTTPException(status_code=400, detail="No active project.")
+
+    orig_w = img_info["width"]
+    orig_h = img_info["height"]
+
+    try:
+        new_w, new_h = image_service.rotate_image(
+            image_path=img_path,
+            angle=payload.angle,
+            project_dir=proj_dir
+        )
+
+        img_info["width"] = new_w
+        img_info["height"] = new_h
+        img_info["size_bytes"] = img_path.stat().st_size
+
+        current_ann_data = annotation_service.load_annotations(proj_dir, image_id)
+        current_anns = current_ann_data.get("annotations", [])
+        
+        rotated_anns = annotation_service.rotate_annotations(
+            annotations=current_anns,
+            angle=payload.angle,
+            orig_w=orig_w,
+            orig_h=orig_h
+        )
+
+        saved_ann = annotation_service.save_annotations(
+            project_dir=proj_dir,
+            image_id=image_id,
+            annotations=rotated_anns,
+            status=current_ann_data.get("status"),
+            reviewed_classes=current_ann_data.get("reviewed_classes", []),
+            img_w=new_w,
+            img_h=new_h
+        )
+
+        project_service.refresh_project_stats()
+        project_service.save_project_metadata()
+
+        return {
+            "success": True,
+            "image_id": image_id,
+            "width": new_w,
+            "height": new_h,
+            "angle": payload.angle,
+            "annotations": saved_ann.get("annotations", []),
+            "annotation_count": len(rotated_anns)
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Rotation failed: {str(e)}")
+
+@router.delete("/{image_id}")
+def delete_image_endpoint(image_id: str):
+    """Delete an image from the project and remove its annotations."""
+    success = project_service.delete_image_from_project(image_id)
+    if not success:
+        raise HTTPException(status_code=404, detail="Image not found in active project.")
+    return {
+        "success": True,
+        "image_id": image_id,
+        "message": "Image deleted from project successfully."
+    }
+

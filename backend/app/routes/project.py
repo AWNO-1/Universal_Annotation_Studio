@@ -64,3 +64,17 @@ def create_backup():
     proj_name = project_service.current_project.get("name", "yolo_project")
     res = backup_service.create_backup(project_service.current_project_dir, proj_name)
     return res
+
+@router.delete("/{project_identifier}")
+def delete_project_endpoint(project_identifier: str):
+    """Delete a saved project folder."""
+    try:
+        project_service.delete_project(project_identifier)
+        return {
+            "success": True,
+            "project": project_identifier,
+            "message": f"Project '{project_identifier}' deleted successfully."
+        }
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+

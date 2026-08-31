@@ -6,6 +6,7 @@ import {
   Clock, 
   Sparkles, 
   Play, 
+  Trash2,
   Filter 
 } from 'lucide-react';
 import { useAnnotation } from '../store/AnnotationContext';
@@ -16,12 +17,14 @@ export default function ImageList() {
     images,
     currentImageIndex,
     selectImage,
+    deleteImage,
     runAutoLabelAll,
     batchProgress,
     imageTimestamp,
     modelStatus,
     loading
   } = useAnnotation();
+
 
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
@@ -140,9 +143,21 @@ export default function ImageList() {
                 </div>
 
                 <div className="flex-1 min-w-0">
-                  <span className="font-mono text-xs text-slate-200 block truncate" title={img.filename}>
-                    {img.filename}
-                  </span>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-mono text-xs text-slate-200 truncate" title={img.filename}>
+                      {img.filename}
+                    </span>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteImage(img.id);
+                      }}
+                      className="opacity-0 group-hover:opacity-100 p-1 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded transition-all"
+                      title="Remove image from project"
+                    >
+                      <Trash2 size={12} />
+                    </button>
+                  </div>
                   
                   <div className="flex items-center justify-between mt-1">
                     {getStatusBadge(img.status)}
@@ -159,6 +174,7 @@ export default function ImageList() {
           })
         )}
       </div>
+
 
       {/* Batch Auto-Label Footer */}
       <div className="p-3 border-t border-[#1f2638] bg-[#0a0c12]">

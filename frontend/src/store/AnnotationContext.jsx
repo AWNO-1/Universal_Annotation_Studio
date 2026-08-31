@@ -410,7 +410,68 @@ export function AnnotationProvider({ children }) {
     }
   };
 
+  const rotateImage = async (angle = 90) => {
+    if (!currentImage) return;
+    try {
+
+      setLoading(true);
+      const res = await api.rotateImage(currentImage.id, angle);
+      setAnnotations(res.annotations || []);
+      setImages(prev => prev.map(img => img.id === currentImage.id ? {
+        ...img,
+        width: res.width,
+        height: res.height,
+        annotation_count: res.annotation_count,
+      } : img));
+      setImageTimestamp(Date.now());
+      setSaveStatus('SAVED');
+    } catch (err) {
+      alert(`Rotation failed: ${err.message}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteImage = async (imageId) => {
+    if (!confirm("Are you sure you want to remove this image from the project?")) return;
+    try {
+      setLoading(true);
+      await api.deleteImage(imageId);
+      const remainingImages = images.filter(img => img.id !== imageId);
+      setImages(remainingImages);
+      if (currentImage && currentImage.id === imageId) {
+        if (remainingImages.length > 0) {
+          const nextIdx = Math.min(currentImageIndex, remainingImages.length - 1);
+          selectImage(nextIdx, remainingImages);
+        } else {
+          setAnnotations([]);
+          setSelectedBoxIds(new Set());
+        }
+      }
+    } catch (err) {
+      alert(`Failed to delete image: ${err.message}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const deleteProject = async (projectIdentifier) => {
+    if (!confirm(`Are you sure you want to permanently delete project '${projectIdentifier}'?`)) return;
+    try {
+      setLoading(true);
+      await api.deleteProject(projectIdentifier);
+      if (project && (project.name === projectIdentifier || project.id === projectIdentifier || project.project_dir === projectIdentifier)) {
+        await goToHome();
+      }
+    } catch (err) {
+      alert(`Failed to delete project: ${err.message}`);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   // Save Annotations
+
   const saveCurrentAnnotations = async () => {
     if (!currentImageRef.current) return;
     try {
@@ -604,8 +665,12 @@ export function AnnotationProvider({ children }) {
         startCropMode,
         cancelCropMode,
         applyCrop,
+        rotateImage,
+        deleteImage,
+        deleteProject,
         enhanceImage,
         resetImageToOriginal,
+
         zoom,
         setZoom,
         pan,

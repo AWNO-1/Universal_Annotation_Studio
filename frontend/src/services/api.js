@@ -69,10 +69,24 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ x1, y1, x2, y2 }),
     }),
+  rotateImage: (imageId, angle = 90) =>
+    fetchJson(`/images/${imageId}/rotate`, {
+      method: 'POST',
+      body: JSON.stringify({ angle }),
+    }),
+  deleteImage: (imageId) =>
+    fetchJson(`/images/${imageId}`, {
+      method: 'DELETE',
+    }),
+  deleteProject: (projectIdentifier) =>
+    fetchJson(`/project/${encodeURIComponent(projectIdentifier)}`, {
+      method: 'DELETE',
+    }),
   resetImage: (imageId) =>
     fetchJson(`/images/${imageId}/reset`, {
       method: 'POST',
     }),
+
 
   // Annotations
   getAnnotations: (imageId) => fetchJson(`/annotations/${imageId}`),

@@ -324,6 +324,67 @@ class ProjectService:
             with open(proj_json_path, "w", encoding="utf-8") as f:
                 json.dump(self.current_project, f, ensure_ascii=False, indent=2)
 
+    def delete_image_from_project(self, image_id: str) -> bool:
+        """Remove image from project and delete its annotations."""
+        if not self.current_project or not self.current_project_dir:
+            return False
+
+        images = self.current_project.get("images", [])
+        new_images = [img for img in images if img["id"] != image_id]
+        if len(new_images) == len(images):
+            return False
+
+        self.current_project["images"] = new_images
+        annotation_service.delete_annotation_file(self.current_project_dir, image_id)
+        self.refresh_project_stats()
+        self.save_project_metadata()
+        return True
+
+    def delete_project(self, identifier: str) -> bool:
+        """Delete a project folder and its contents."""
+        clean_id = identifier.strip(' "\'')
+        target_dir = None
+
+        direct_path = Path(clean_id)
+        if direct_path.exists() and direct_path.is_dir() and (direct_path / "project.json").exists():
+            target_dir = direct_path
+        else:
+            search_dirs = [settings.PROJECTS_DIR, Path("D:/Labeler/projects")]
+            for parent in search_dirs:
+                if not parent.exists():
+                    continue
+                for p in parent.iterdir():
+                    if p.is_dir() and (p / "project.json").exists():
+                        if p.name == clean_id or p.name.lower() == clean_id.lower():
+                            target_dir = p
+                            break
+                        try:
+                            with open(p / "project.json", "r", encoding="utf-8") as f:
+                                data = json.load(f)
+                            if data.get("id") == clean_id or data.get("name") == clean_id:
+                                target_dir = p
+                                break
+                        except Exception:
+                            pass
+                if target_dir:
+                    break
+
+        if not target_dir or not target_dir.exists():
+            raise FileNotFoundError(f"Project '{identifier}' not found.")
+
+        # If current project is being deleted, reset active state
+        if self.current_project_dir and self.current_project_dir.resolve() == target_dir.resolve():
+            self.current_project = None
+            self.current_project_dir = None
+            if self.last_project_file.exists():
+                try:
+                    self.last_project_file.unlink()
+                except Exception:
+                    pass
+
+        shutil.rmtree(target_dir, ignore_errors=True)
+        return True
+
     def get_project_summary(self) -> Dict[str, Any]:
         if not self.current_project:
             if not self._auto_load_last_project():
@@ -344,3 +405,4 @@ class ProjectService:
         }
 
 project_service = ProjectService()
+

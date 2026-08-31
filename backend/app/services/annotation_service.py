@@ -192,6 +192,62 @@ class AnnotationService:
 
         return adjusted
 
+    def rotate_annotations(
+        self,
+        annotations: List[Dict[str, Any]],
+        angle: int,
+        orig_w: int,
+        orig_h: int
+    ) -> List[Dict[str, Any]]:
+        """Rotate bounding box coordinates matching image rotation."""
+        norm_angle = angle % 360
+        rotated_anns = []
+
+        for ann in annotations:
+            x1, y1 = float(ann["x1"]), float(ann["y1"])
+            x2, y2 = float(ann["x2"]), float(ann["y2"])
+            new_ann = dict(ann)
+
+            if norm_angle == 90:
+                nx1 = min(orig_h - y1, orig_h - y2)
+                ny1 = min(x1, x2)
+                nx2 = max(orig_h - y1, orig_h - y2)
+                ny2 = max(x1, x2)
+            elif norm_angle == 180:
+                nx1 = orig_w - max(x1, x2)
+                ny1 = orig_h - max(y1, y2)
+                nx2 = orig_w - min(x1, x2)
+                ny2 = orig_h - min(y1, y2)
+            elif norm_angle == 270:
+                nx1 = min(y1, y2)
+                ny1 = min(orig_w - x1, orig_w - x2)
+                nx2 = max(y1, y2)
+                ny2 = max(orig_w - x1, orig_w - x2)
+            else:
+                nx1, ny1, nx2, ny2 = x1, y1, x2, y2
+
+            new_ann["x1"] = round(nx1, 2)
+            new_ann["y1"] = round(ny1, 2)
+            new_ann["x2"] = round(nx2, 2)
+            new_ann["y2"] = round(ny2, 2)
+            rotated_anns.append(new_ann)
+
+        return rotated_anns
+
+    def delete_annotation_file(self, project_dir: Path, image_id: str) -> None:
+        path = self.get_annotations_path(project_dir, image_id)
+        if path.exists():
+            try:
+                path.unlink()
+            except Exception:
+                pass
+        pred_path = self.get_predictions_path(project_dir, image_id)
+        if pred_path.exists():
+            try:
+                pred_path.unlink()
+            except Exception:
+                pass
+
     def _box_iou(self, boxA: Tuple[float, float, float, float], boxB: Tuple[float, float, float, float]) -> float:
         xA = max(boxA[0], boxB[0])
         yA = max(boxA[1], boxB[1])
@@ -206,3 +262,4 @@ class AnnotationService:
         return iou
 
 annotation_service = AnnotationService()
+

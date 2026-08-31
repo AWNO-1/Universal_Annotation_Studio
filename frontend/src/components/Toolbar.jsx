@@ -13,6 +13,7 @@ import {
   ZoomOut, 
   Maximize2, 
   RotateCcw,
+  RotateCw,
   Sliders,
   Filter,
   Eye,
@@ -51,10 +52,12 @@ export default function Toolbar() {
     isCropMode,
     startCropMode,
     cancelCropMode,
+    rotateImage,
     enhanceImage,
     resetImageToOriginal,
     currentImage
   } = useAnnotation();
+
 
   const [showAdjustments, setShowAdjustments] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
@@ -134,8 +137,29 @@ export default function Toolbar() {
           </button>
         </div>
 
+        {/* Rotate Image Controls */}
+        <div className="flex items-center bg-[#0a0c12] p-0.5 rounded-lg border border-[#1f2638]">
+          <button
+            onClick={() => rotateImage(270)}
+            disabled={!currentImage || isCropMode}
+            className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-800 disabled:opacity-30 transition-all"
+            title="Rotate Left 90° (Counter-Clockwise)"
+          >
+            <RotateCcw size={13} />
+          </button>
+          <button
+            onClick={() => rotateImage(90)}
+            disabled={!currentImage || isCropMode}
+            className="p-1.5 text-slate-400 hover:text-white rounded hover:bg-slate-800 disabled:opacity-30 transition-all"
+            title="Rotate Right 90° (Clockwise)"
+          >
+            <RotateCw size={13} />
+          </button>
+        </div>
+
         {/* Enhance Dropdown Menu */}
         <div className="relative">
+
           <button
             onClick={() => { setShowEnhanceMenu(!showEnhanceMenu); setShowAdjustments(false); setShowFilters(false); setShowClearMenu(false); }}
             disabled={!currentImage}

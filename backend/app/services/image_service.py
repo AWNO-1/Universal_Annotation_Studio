@@ -178,6 +178,36 @@ class ImageService:
 
         return mode
 
+    def rotate_image(
+        self,
+        image_path: Path,
+        angle: int = 90,
+        project_dir: Optional[Path] = None
+    ) -> Tuple[int, int]:
+        """Rotate image clockwise by angle degrees (90, 180, 270) and save backup."""
+        if not image_path.exists():
+            raise FileNotFoundError(f"Image not found: {image_path}")
+
+        if project_dir:
+            backup_dir = project_dir / "backups" / "originals"
+            backup_dir.mkdir(parents=True, exist_ok=True)
+            backup_path = backup_dir / image_path.name
+            if not backup_path.exists():
+                shutil.copy2(image_path, backup_path)
+
+        norm_angle = angle % 360
+        if norm_angle not in [90, 180, 270]:
+            raise ValueError(f"Unsupported rotation angle: {angle}. Must be 90, 180, or 270.")
+
+        with Image.open(image_path) as img:
+            img = ImageOps.exif_transpose(img)
+            # PIL rotate rotates counter-clockwise by default, so we pass 360 - norm_angle
+            rotated = img.rotate(360 - norm_angle, expand=True)
+            new_w, new_h = rotated.size
+            rotated.save(image_path, quality=95)
+
+        return (new_w, new_h)
+
     def restore_original(self, image_path: Path, project_dir: Path) -> Tuple[int, int]:
         """Restore unmodified original image from backup."""
         backup_path = project_dir / "backups" / "originals" / image_path.name
@@ -192,3 +222,4 @@ class ImageService:
         return (w, h)
 
 image_service = ImageService()
+

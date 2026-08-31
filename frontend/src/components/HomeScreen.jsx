@@ -8,7 +8,8 @@ import {
   Clock, 
   HardDrive, 
   ArrowRight,
-  Plus
+  Plus,
+  Trash2
 } from 'lucide-react';
 import { useAnnotation } from '../store/AnnotationContext';
 import { api } from '../services/api';
@@ -22,7 +23,8 @@ export default function HomeScreen() {
     selectImage, 
     setProject, 
     setImages, 
-    setClasses 
+    setClasses,
+    deleteProject 
   } = useAnnotation();
   
   const [recentProjects, setRecentProjects] = useState([]);
@@ -164,13 +166,30 @@ export default function HomeScreen() {
                     </div>
                   </div>
 
-                  <button className="px-2.5 py-1 bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-xs rounded-lg transition-colors flex items-center gap-1 shrink-0 font-medium">
-                    <span>Resume</span>
-                    <ArrowRight size={12} />
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      onClick={async (e) => {
+                        e.stopPropagation();
+                        await deleteProject(p.project_dir || p.id || p.name);
+                        loadProjectsList();
+                      }}
+                      className="p-1.5 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-lg transition-all"
+                      title="Delete project"
+                    >
+                      <Trash2 size={13} />
+                    </button>
+                    <button 
+                      onClick={() => handleResumeProject(p)}
+                      className="px-2.5 py-1 bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-xs rounded-lg transition-colors flex items-center gap-1 font-medium"
+                    >
+                      <span>Resume</span>
+                      <ArrowRight size={12} />
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
+
           </div>
         )}
 
