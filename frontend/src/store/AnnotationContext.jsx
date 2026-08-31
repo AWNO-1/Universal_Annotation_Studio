@@ -529,6 +529,16 @@ export function AnnotationProvider({ children }) {
     }
   };
 
+  const goToHome = async () => {
+    if (saveStatusRef.current === 'UNSAVED' && currentImageRef.current) {
+      await saveCurrentAnnotations();
+    }
+    setProject(null);
+    setImages([]);
+    setAnnotations([]);
+    setSelectedBoxIds(new Set());
+  };
+
   const openFolder = async (folderPath, projName, classesPath, modelPath) => {
     try {
       setLoading(true);
@@ -556,8 +566,10 @@ export function AnnotationProvider({ children }) {
       value={{
         project,
         setProject,
+        goToHome,
         images,
         setImages,
+
         currentImage,
         currentImageIndex,
         imageTimestamp,

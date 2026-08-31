@@ -1,5 +1,6 @@
 import React from 'react';
 import { 
+  Home,
   FolderOpen, 
   Settings, 
   Download, 
@@ -17,6 +18,7 @@ import { useAnnotation } from '../store/AnnotationContext';
 export default function Header() {
   const {
     project,
+    goToHome,
     currentImage,
     modelStatus,
     saveStatus,
@@ -72,12 +74,16 @@ export default function Header() {
     <header className="h-14 bg-[#121622] border-b border-[#1f2638] flex items-center justify-between px-4 z-20 select-none">
       {/* Left: Branding & Project */}
       <div className="flex items-center gap-3">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-600/30">
+        <div 
+          onClick={goToHome}
+          className="flex items-center gap-2 cursor-pointer group"
+          title="Return to Home Screen / Projects List"
+        >
+          <div className="w-8 h-8 rounded-lg bg-blue-600 group-hover:bg-blue-500 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-600/30 transition-all">
             <Layers size={18} />
           </div>
           <div>
-            <h1 className="font-bold text-sm text-slate-100 flex items-center gap-2 tracking-wide">
+            <h1 className="font-bold text-sm text-slate-100 group-hover:text-blue-300 flex items-center gap-2 tracking-wide transition-colors">
               <span>Universal YOLO Studio</span>
               <span className="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-400 font-mono">v1.0</span>
             </h1>
@@ -88,6 +94,16 @@ export default function Header() {
         </div>
 
         <div className="h-5 w-[1px] bg-[#22283a] mx-1"></div>
+
+        {/* Home Button */}
+        <button
+          onClick={goToHome}
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-[#181d2c] hover:bg-[#20273a] text-slate-200 text-xs rounded-lg border border-[#262f46] transition-all font-medium"
+          title="Return to Home / Projects Screen"
+        >
+          <Home size={14} className="text-amber-400" />
+          <span>Home</span>
+        </button>
 
         {/* Open Project Folder Button */}
         <button
@@ -101,6 +117,7 @@ export default function Header() {
 
         {getStatusBadge()}
       </div>
+
 
       {/* Center: Image & Save Status Indicator */}
       <div className="flex items-center gap-3">
