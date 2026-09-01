@@ -101,7 +101,7 @@ class ModelValidationReport(BaseModel):
 class InferenceImageRequest(BaseModel):
     conf: Optional[float] = 0.35
     imgsz: Optional[int] = 1024
-    max_det: Optional[int] = 3000
+    max_det: Optional[int] = 1500
     iou: Optional[float] = 0.45
     device: Optional[str] = None
     preserve_human: Optional[bool] = True
@@ -111,9 +111,10 @@ class InferenceBatchRequest(BaseModel):
     skip_reviewed: Optional[bool] = True
     conf: Optional[float] = 0.35
     imgsz: Optional[int] = 1024
-    max_det: Optional[int] = 3000
+    max_det: Optional[int] = 1500
     iou: Optional[float] = 0.45
     device: Optional[str] = None
+
 
 class ExportYoloRequest(BaseModel):
     split_mode: str = "ALL"  # "ALL" or "TRAIN_VAL_TEST"

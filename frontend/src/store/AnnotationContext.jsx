@@ -516,7 +516,7 @@ export function AnnotationProvider({ children }) {
       const res = await api.runAutoLabelSingle(currentImage.id, {
         conf: confidenceThreshold,
         imgsz: 1024,
-        max_det: 3000,
+        max_det: 1500,
         iou: 0.45,
         preserve_human: true,
       });
@@ -552,9 +552,10 @@ export function AnnotationProvider({ children }) {
         skip_reviewed: true,
         conf: confidenceThreshold,
         imgsz: 1024,
-        max_det: 3000,
+        max_det: 1500,
         iou: 0.45
       });
+
 
       setBatchProgress({ running: false, current: res.processed_count, total: images.length, currentFilename: 'Done' });
       await loadCurrentProject();

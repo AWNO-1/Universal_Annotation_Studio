@@ -129,11 +129,12 @@ class InferenceService:
         image_path: Path,
         conf: float = 0.35,
         imgsz: int = 1024,
-        max_det: int = 3000,
+        max_det: int = 1500,
         iou: float = 0.45,
         device: Optional[str] = None
     ) -> List[Dict[str, Any]]:
-        """Run YOLO inference with configurable max_det (up to 3000+ objects per page)."""
+        """Run YOLO inference with configurable max_det (up to 1500 objects per page)."""
+
         if self.model is None or self.status != ModelStatusEnum.LOADED:
             raise RuntimeError(f"Cannot run inference: Model is not loaded (Status: {self.status})")
 
