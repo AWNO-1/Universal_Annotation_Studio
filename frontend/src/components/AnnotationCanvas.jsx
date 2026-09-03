@@ -99,10 +99,82 @@ export default function AnnotationCanvas() {
     };
   }, [currentImage?.id, imageTimestamp]);
 
-  // Hand mode shortcut (Hold Space or H), Delete key, and Escape key
+  const performZoom = useCallback((factor, centerX = null, centerY = null) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const rect = canvas.getBoundingClientRect();
+    const cx = centerX !== null ? centerX : rect.width / 2;
+    const cy = centerY !== null ? centerY : rect.height / 2;
+
+    setZoom(prevZoom => {
+      const newZoom = Math.min(8.0, Math.max(0.15, prevZoom * factor));
+      setPan(prevPan => ({
+        x: cx - (cx - prevPan.x) * (newZoom / prevZoom),
+        y: cy - (cy - prevPan.y) * (newZoom / prevZoom)
+      }));
+      return newZoom;
+    });
+  }, [setZoom, setPan]);
+
+  const fitToScreen = useCallback(() => {
+    if (!containerRef.current || !imageObjRef.current) return;
+    const cw = containerRef.current.clientWidth;
+    const ch = containerRef.current.clientHeight;
+    const img = imageObjRef.current;
+    const scaleW = (cw - 40) / img.width;
+    const scaleH = (ch - 40) / img.height;
+    const initialScale = Math.min(scaleW, scaleH, 1.0);
+    setZoom(initialScale);
+    setPan({
+      x: Math.max(20, (cw - img.width * initialScale) / 2),
+      y: Math.max(20, (ch - img.height * initialScale) / 2)
+    });
+  }, [setZoom, setPan]);
+
+  const resetToActualSize = useCallback(() => {
+    if (!containerRef.current || !imageObjRef.current) return;
+    const cw = containerRef.current.clientWidth;
+    const ch = containerRef.current.clientHeight;
+    const img = imageObjRef.current;
+    setZoom(1.0);
+    setPan({
+      x: Math.max(20, (cw - img.width) / 2),
+      y: Math.max(20, (ch - img.height) / 2)
+    });
+  }, [setZoom, setPan]);
+
+  // Keyboard shortcuts: Hand mode, Zoom (+, -, 0, 1, F), Delete key, and Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable) {
+        return;
+      }
+
+      // Zoom In: '+' or '=' or NumpadAdd (with or without Ctrl)
+      if ((e.key === '+' || e.key === '=' || e.code === 'NumpadAdd') && !e.altKey) {
+        e.preventDefault();
+        performZoom(1.2);
+        return;
+      }
+
+      // Zoom Out: '-' or '_' or NumpadSubtract (with or without Ctrl)
+      if ((e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract') && !e.altKey) {
+        e.preventDefault();
+        performZoom(0.83);
+        return;
+      }
+
+      // Fit Screen: '0' or 'f' or 'F' or Numpad0
+      if ((e.key === '0' || e.code === 'Numpad0' || e.key === 'f' || e.key === 'F') && !e.altKey) {
+        e.preventDefault();
+        fitToScreen();
+        return;
+      }
+
+      // 100% Actual Size: '1' or Numpad1
+      if ((e.key === '1' || e.code === 'Numpad1') && !e.altKey) {
+        e.preventDefault();
+        resetToActualSize();
         return;
       }
 
@@ -145,7 +217,8 @@ export default function AnnotationCanvas() {
       window.removeEventListener('keyup', handleKeyUp);
       window.removeEventListener('blur', handleBlur);
     };
-  }, [selectedBoxIds, deleteSelectedAnnotations, isCropMode]);
+  }, [selectedBoxIds, deleteSelectedAnnotations, isCropMode, performZoom, fitToScreen, resetToActualSize]);
+
 
 
   // Filter visible annotations
@@ -354,6 +427,7 @@ export default function AnnotationCanvas() {
   }, [renderCanvas]);
 
   // Mouse Wheel Zoom centered on pointer
+  // Mouse Wheel Zoom centered on pointer
   const handleWheel = (e) => {
     e.preventDefault();
     const canvas = canvasRef.current;
@@ -363,15 +437,27 @@ export default function AnnotationCanvas() {
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
 
-    const zoomFactor = e.deltaY < 0 ? 1.15 : 0.85;
-    const newZoom = Math.min(8.0, Math.max(0.15, zoom * zoomFactor));
-
-    const newPanX = mouseX - (mouseX - pan.x) * (newZoom / zoom);
-    const newPanY = mouseY - (mouseY - pan.y) * (newZoom / zoom);
-
-    setZoom(newZoom);
-    setPan({ x: newPanX, y: newPanY });
+    const zoomFactor = e.deltaY < 0 ? 1.16 : 0.86;
+    performZoom(zoomFactor, mouseX, mouseY);
   };
+
+  // Double Click Zoom
+  const handleDoubleClick = (e) => {
+    if (activeTool === 'add_box' || isCropMode) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+
+    if (e.shiftKey || e.altKey) {
+      performZoom(0.7, mouseX, mouseY);
+    } else {
+      performZoom(1.4, mouseX, mouseY);
+    }
+  };
+
 
   // Mouse Down
   const handleMouseDown = (e) => {
@@ -655,8 +741,10 @@ export default function AnnotationCanvas() {
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
+      onDoubleClick={handleDoubleClick}
       onContextMenu={(e) => e.preventDefault()}
     >
+
 
       <canvas 
         ref={canvasRef} 
