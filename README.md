@@ -5,151 +5,324 @@
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![YOLO](https://img.shields.io/badge/Ultralytics_YOLO-v8_/_v9_/_v10_/_v11-00FFFF?style=for-the-badge)
+![Ultralytics](https://img.shields.io/badge/Ultralytics_YOLO-v8_/_v9_/_v10_/_v11-00FFFF?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/100%25_Offline-Local_First-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
 
-**A high-performance, 100% offline, local-first annotation and AI pre-labeling tool built for document OCR, historical manuscripts, and custom YOLO object detection datasets.**
+**A high-performance, 100% offline, local-first annotation and AI pre-labeling studio built for document OCR, historical manuscripts, dense text, and custom YOLO object detection datasets.**
+
+[English](#-english-documentation) • [دليل الاستخدام بالعربية](#-دليل-الاستخدام-بالعربية)
 
 </div>
 
 ---
 
-## ✨ Features
+## 🌟 English Documentation
 
-- 🌐 **Universal for Any Language & Domain**: Not bound to any specific alphabet. Define any custom `classes.txt` (Arabic, Latin, Cyrillic, Indic, Thaana, East Asian, or general objects like vehicles, cells, defect inspection).
-- ⚡ **YOLO Auto-Pre-Annotation**: Connect any pre-trained Ultralytics YOLO model (`.pt` / YOLOv8, YOLOv9, YOLOv10, YOLOv11) to pre-annotate thousands of boxes in seconds.
-- 🚀 **High-Density OCR Support (`max_det=3000`)**: Capable of detecting 500 to 3,000+ letters, diacritics, and symbols per manuscript page without artificial YOLO detection limits.
-- ✂️ **Interactive Image Cropping**: Crop margins and unwanted manuscript borders with **automatic bounding box coordinate shifting**.
-- 🎨 **Image Enhancement Suite**: In-app Computer Vision filters:
-  - **Auto Enhance** (CLAHE in LAB color space + Unsharp Sharpening)
-  - **Adaptive Contrast (CLAHE)**
-  - **Otsu Binarization / OCR Threshold**
-  - **Detail Sharpening**
-  - **Noise Reduction (Denoise)**
-  - **Color Inversion (Negative)**
-  - **Restore Original**
-- 🖱️ **Marquee Area Selection & Batch Actions**:
-  - Drag a selection box over a whole line or paragraph to select all boxes instantly.
-  - Delete or re-assign class for multiple selected boxes in 1 click.
-- 🔍 **Class Review Mode**: Step through classes one by one (`A` / `D` keys) with class-specific filters and counter badges.
-- 📦 **Standard YOLO Dataset Export**: Export with ready-to-train `data.yaml` and `train/val/test` splits or flat structures.
-- 🔒 **100% Local & Private**: No cloud dependencies, no telemetry, zero data leaves your machine.
+### 📌 Overview
+
+**Universal YOLO Annotation Studio** is an offline, modern annotation platform designed from the ground up to eliminate the friction of annotating large image datasets. Whether you are working on **dense document OCR** (hundreds of letters, words, and diacritics per page) or **standard YOLO object detection**, this studio gives you the power of AI pre-annotation combined with intuitive manual editing shortcuts modeled after industry-standard design tools (Photoshop, Figma).
+
+Everything runs locally on your machine with zero external cloud calls, zero subscriptions, and complete privacy.
 
 ---
 
-## 🚀 Quick Start
+### ✨ Key Features
 
-### 1. Requirements
-- Python 3.9 or higher
-- (Optional) NVIDIA GPU + CUDA for GPU-accelerated inference.
+- 🌐 **Universal Domain & Alphabet Support**: Define any custom classes in a simple `classes.txt` (Arabic, Thaana, Latin, Cyrillic, Chinese, Indic, or objects like cars, defect detection, medical imaging).
+- 🤖 **YOLO AI Pre-Annotation**: Plug in any Ultralytics YOLO model (`.pt` file from YOLOv8, YOLOv9, YOLOv10, or YOLOv11) to pre-annotate images in milliseconds.
+- ⚡ **Dense OCR Optimization (`max_det = 1500`)**: Engineered for dense documents with up to 1,500+ detected bounding boxes per page without artificial cutoff limits.
+- ✋ **Seamless Hand / Pan Tool**:
+  - **Hold `Spacebar` or `H`** while in any tool to temporarily pan the canvas, then release to immediately return to your previous tool.
+  - **Right-Click Drag** or **Middle-Click Drag** to pan instantly without touching the keyboard.
+- 🔍 **Full Keyboard & Mouse Zoom Suite**:
+  - `+` or `=` (or `Ctrl + +`): Zoom in towards viewport center.
+  - `-` or `_` (or `Ctrl + -`): Zoom out.
+  - `0` or `F`: Fit image to screen.
+  - `1`: 100% actual size.
+  - **Mouse Wheel**: Smooth zoom centered directly at cursor location.
+  - **Double Click**: Quick zoom into any region; `Shift + Double Click` to zoom out.
+- 🔄 **Image Rotation with BBox Transformation**:
+  - Rotate 90° Clockwise or 90° Counter-Clockwise.
+  - Automatically recalculates and rotates all existing bounding box coordinates mathematically to match the new image orientation.
+  - Preserves original image backups safely.
+- ✂️ **Coordinate-Preserving Crop Mode**: Crop away scanner borders or dark margins. All existing annotations automatically shift and stay in sync.
+- 🎨 **Image Enhancement Suite**: Built-in OpenCV filters for difficult or faded documents:
+  - **Auto Enhance** (CLAHE in LAB color space + Unsharp Sharpening)
+  - **Adaptive Contrast (CLAHE)**
+  - **Otsu Binarization / Thresholding**
+  - **Detail Sharpening**
+  - **Noise Reduction (Denoise)**
+  - **Negative / Color Inversion**
+- 🖱️ **Marquee Area Selection & Multi-Box Editing**:
+  - Drag an area with the Select tool (`V`) to select dozens of boxes at once.
+  - Change classes or delete multiple boxes in one click.
+- 🔍 **Class Stepper Review Mode**: Cycle through classes one by one (`A` / `D`) to inspect and audit detections class by class.
+- 📊 **Real-time Box Counter**: Live indicator of boxes in the current image, selected count, and total project boxes.
+- 🗑️ **Safe Deletion Tools**: Delete individual images or entire projects with confirmation dialogs.
+- 📦 **Standard YOLO Export**: Ready-to-train YOLO format with normalized coordinates, train/val/test splits, and an auto-generated `data.yaml`.
+- 🚀 **Zero Node.js Required for Users**: The web UI is pre-compiled into `frontend/dist` and statically served by FastAPI. You only need Python!
 
-### 2. Installation
-Clone this repository and install Python dependencies:
+---
+
+### 🚀 Quick Start Guide
+
+#### Prerequisites
+- **Python 3.9** or higher installed.
+- *(Optional)* NVIDIA GPU + CUDA drivers for fast YOLO GPU inference (CPU mode is fully supported out of the box).
+
+#### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/universal-yolo-annotation-studio.git
-cd universal-yolo-annotation-studio
+git clone https://github.com/AWNO-1/Universal_Annotation_Studio.git
+cd Universal_Annotation_Studio
+```
+
+#### 2. Install Python Dependencies
+```bash
 pip install -r backend/requirements.txt
 ```
 
-### 3. Launch Studio
+#### 3. Launch the Studio
 
-#### On Windows:
-Double-click `run.bat` or run:
+##### On Windows:
+Double-click `run.bat` or run in PowerShell / Command Prompt:
 ```cmd
 run.bat
 ```
 
-#### On Linux / macOS / Windows Terminal:
+##### On Linux / macOS / Terminal:
 ```bash
 python run.py
 ```
-Open your browser at **`http://127.0.0.1:8000`**.
+
+Open your browser and navigate to:
+👉 **`http://127.0.0.1:8000`**
 
 ---
 
-## 📖 How to Use
+### 📖 Step-by-Step Usage Guide
 
-### 1. Prepare your `classes.txt`
-Create a text file containing one class label per line. For example:
-```text
-# classes.txt
-header
-paragraph
-character
-vowel_mark
-punctuation
-signature
+```mermaid
+graph LR
+    A[Launch Studio] --> B[Open / Create Project]
+    B --> C[Set Classes.txt]
+    C --> D[Load YOLO Model .pt]
+    D --> E[Auto-Label or Manual Draw]
+    E --> F[Audit & Refine]
+    F --> G[Export Dataset data.yaml]
 ```
 
-### 2. Open an Image Folder
-1. Click **Open Folder** in the top navigation bar.
-2. Enter the path to your folder containing images.
-3. (Optional) Provide the path to your `classes.txt` and your YOLO model (`.pt`).
+#### Step 1: Open or Create a Project
+1. When you launch the studio, you will see the **Home Screen**.
+2. Click **Create / Open Project**.
+3. Fill in the paths:
+   - **Project Name**: Choose any name you like.
+   - **Images Folder**: Path to the folder containing your JPG, PNG, WEBP, or TIFF images.
+   - **Classes File (`classes.txt`)**: Text file containing class labels (one per line).
+   - *(Optional)* **YOLO Model Path**: Path to your trained `.pt` model file (e.g. `best.pt`).
 4. Click **Open & Initialize**.
 
-### 3. Pre-Annotate with YOLO
-- Click **Auto-Label** to pre-annotate the current page.
-- Or click **Batch Auto-Label All Images** in the sidebar to process the whole dataset at once.
+> 💡 **Tip**: You can also open existing projects created in earlier sessions or from other directories by providing their direct folder path.
 
-### 4. Review & Refine
-- **Add Bounding Box**: Press `R`, then click and drag on the image.
-- **Select / Move**: Press `V`, click on a box or drag a selection box over a whole line.
-- **Delete**: Press `Delete` or `Backspace`.
-- **Undo / Redo**: Press `Ctrl + Z` / `Ctrl + Y`.
-- **Pan / Zoom**: Hold `Space` + Drag to pan, or use mouse scroll wheel to zoom.
-- **Crop**: Press `C`, adjust crop rectangle, and click **Apply Crop**.
+#### Step 2: Annotating & Editing
+- **Draw Box**: Press `R`, click and drag on the canvas to draw a bounding box.
+- **Select / Move**: Press `V`, click on a box to select, move, or resize using handles.
+- **Multi-Select**: While in Select mode (`V`), click and drag a rectangle over multiple boxes (Marquee Selection) to select them all.
+- **Change Class**: Click a class from the right-hand panel to assign it to selected boxes.
+- **Delete Box**: Press `Delete` or `Backspace` to remove selected boxes.
 
-### 5. Export Dataset
-1. Click the **Export (Download icon)** button in the header.
-2. Choose **Train / Val / Test** split or **Flat Export**.
-3. The dataset is exported with normalized YOLO coordinates and a ready-to-train `data.yaml`.
+#### Step 3: AI Auto-Labeling
+- **Single Page**: Click **Auto-Label** in the header or toolbar. The connected YOLO model will detect objects on the current image. Existing human annotations are preserved by default!
+- **Batch Dataset**: Click **Batch Auto-Label** in the sidebar to automatically label all unreviewed images in the project sequentially.
+
+#### Step 4: Canvas Navigation
+- **Pan / Move**:
+  - Hold `Space` or `H` and drag with the left mouse button.
+  - Or drag with the **Right Mouse Button** or **Middle Mouse Button** directly.
+- **Zoom**:
+  - Scroll the mouse wheel.
+  - Or press `+` / `-` on your keyboard.
+  - Press `0` or `F` to fit the image to the screen.
+
+#### Step 5: Image Adjustments & Rotation
+- **Rotate Image**: In the toolbar, click **↶ 90°** or **↷ 90°** to correct sideways images. All bounding boxes will automatically rotate with the image!
+- **Crop**: Press `C`, adjust the crop rectangle to remove margins, and click **Apply Crop**.
+- **Enhance**: Open the **Enhance** menu in the toolbar to apply CLAHE, sharpen, or Otsu binarization to read faint handwriting.
+
+#### Step 6: Export Your Dataset
+1. Click the **Export (Download icon)** button in the top navigation bar.
+2. Select your export format:
+   - **Train / Val / Test Split** (e.g., 70% / 20% / 10%).
+   - **Flat Export** (all images and labels in a single directory).
+3. The studio exports normalized YOLO format text files (`<image>.txt`) with an auto-generated `data.yaml` ready for Ultralytics YOLO training:
+```bash
+yolo detect train data=/path/to/exported/data.yaml model=yolov8n.pt epochs=100
+```
 
 ---
 
-## ⌨️ Keyboard Shortcuts
+### ⌨️ Comprehensive Keyboard Shortcuts Cheat Sheet
 
-| Shortcut | Action |
-| :--- | :--- |
-| `V` | **Select Tool** (Click to select, drag area for multi-selection) |
-| `R` | **Add Box Tool** (Draw new bounding box) |
-| `H` / `Space + Drag` | **Pan Canvas** |
-| `C` | **Crop Tool** (Interactive image cropping) |
-| `Delete` / `Backspace` | **Delete Selected Box(es)** |
-| `Ctrl + Z` | **Undo** |
-| `Ctrl + Y` | **Redo** |
-| `A` / `D` | **Previous / Next Class** (in Class Review Mode) |
-| `Mouse Wheel` | **Zoom In / Out** (Centered on cursor) |
-| `F` | **Fit Image to Screen** |
-| `Esc` | **Deselect All / Cancel Crop** |
+| Shortcut | Action | Description |
+| :--- | :--- | :--- |
+| **`V`** | **Select Tool** | Click a box to edit; drag an area to select multiple boxes |
+| **`R`** | **Add Box Tool** | Click and drag on canvas to draw a new bounding box |
+| **`Hold Space` / `Hold H`** | **Temporary Hand / Pan** | Temporarily switch to hand mode while holding key, release to resume previous tool |
+| **`Right-Click Drag`** | **Quick Pan** | Drag anywhere with right mouse button to move canvas |
+| **`Middle-Click Drag`** | **Quick Pan** | Drag with mouse wheel click to move canvas |
+| **`+` / `=` / `Ctrl + +`** | **Zoom In** | Zoom in towards viewport center (+20%) |
+| **`-` / `_` / `Ctrl + -`** | **Zoom Out** | Zoom out (-20%) |
+| **`0` / `F`** | **Fit Screen** | Fit image perfectly inside the viewport |
+| **`1`** | **100% Zoom** | Reset zoom to 100% actual image pixels |
+| **`Mouse Wheel`** | **Zoom at Cursor** | Smooth zoom in / out centered directly at cursor |
+| **`Double Click`** | **Zoom In** | Quick zoom at clicked point (`Shift + Double Click` to zoom out) |
+| **`C`** | **Crop Tool** | Interactive crop mode to trim image borders |
+| **`Delete` / `Backspace`** | **Delete Selected** | Delete currently selected box(es) |
+| **`Ctrl + Z`** | **Undo** | Undo last annotation change |
+| **`Ctrl + Y`** | **Redo** | Redo previously undone action |
+| **`A` / `D`** | **Class Stepper** | Move to Previous / Next class in Class Review Mode |
+| **`Esc`** | **Deselect / Cancel** | Deselect active boxes or cancel active crop mode |
 
 ---
 
-## 🏗️ Project Architecture
+### 🏗️ Codebase & Architecture
 
 ```text
-universal-yolo-annotation-studio/
+Universal_Annotation_Studio/
 ├── backend/
 │   ├── app/
-│   │   ├── config.py             # Settings & path resolution
-│   │   ├── models.py             # Dynamic Class Registry & HSV color generator
-│   │   ├── schemas.py            # Pydantic data schemas
-│   │   ├── utils/                # YOLO coordinate math & model validator
-│   │   ├── services/             # CV filters, inference, project & export services
-│   │   ├── routes/               # Clean REST API endpoints
-│   │   └── main.py               # FastAPI server & static SPA distributor
-│   ├── requirements.txt          # Python dependencies
-│   └── run.py                    # Backend runner
-├── frontend/                     # React 18 + Vite + Tailwind CSS
-│   ├── dist/                     # Pre-compiled standalone bundle (Zero Node.js needed to run)
-│   └── src/                      # Frontend source code
-├── classes.example.txt           # Sample classes template
-├── run.bat                       # 1-Click Windows starter
-├── run.py                        # Cross-platform starter
+│   │   ├── config.py                 # Application settings & directory resolution
+│   │   ├── models.py                 # Dynamic Class Registry & HSV color generation
+│   │   ├── schemas.py                # Pydantic request & response schemas
+│   │   ├── utils/
+│   │   │   ├── coordinates.py        # YOLO bbox math & rotation transformation
+│   │   │   └── model_validator.py    # YOLO .pt architecture validation
+│   │   ├── services/
+│   │   │   ├── project_service.py    # Project IO, disk scanning & deletion
+│   │   │   ├── image_service.py      # Image loading, rotation & CV enhancements
+│   │   │   ├── annotation_service.py # YOLO label reading, writing & bbox rotation
+│   │   │   ├── inference_service.py  # Ultralytics YOLO inference (max_det=1500)
+│   │   │   └── export_service.py     # Dataset splits & data.yaml generation
+│   │   ├── routes/                   # Clean REST API endpoints (FastAPI)
+│   │   └── main.py                   # FastAPI app & static file distributor
+│   ├── requirements.txt              # Backend dependencies
+│   └── run.py                        # Backend runner
+├── frontend/                         # React 18 + Vite + Tailwind CSS
+│   ├── dist/                         # Pre-built production bundle (served by backend)
+│   └── src/
+│       ├── components/               # Header, Toolbar, Canvas, ImageList, etc.
+│       ├── services/api.js           # Frontend REST API client
+│       └── store/AnnotationContext.jsx # Central state management & undo/redo
+├── classes.example.txt               # Sample classes file
+├── run.bat                           # 1-Click Windows launcher
+├── run.py                            # Cross-platform runner
+├── LICENSE                           # MIT License
 └── README.md
 ```
 
 ---
 
+<br>
+
+## 🌍 دليل الاستخدام بالعربية
+
+<div dir="rtl">
+
+### 📌 نظرة عامة
+**استوديو التوسيم الشامل (Universal YOLO Annotation Studio)** هو تطبيق محلي متكامل (يعمل بنسبة 100% دون إنترنت) صُمم خصيصاً لتسهيل وتسريع عمليات توسيم الصور وتجهيز بيانات تدريب موديلات YOLO ومشاريع التعرف الضوئي على الحروف (OCR) والمخطوطات القديمة.
+
+يجمع الاستوديو بين **التوسيم التلقائي الذكي بالذكاء الاصطناعي** و**أدوات التحرير اليدوي السريعة** المستوحاة من أشهر برامج التصميم العالمية (مثل Photoshop و Figma).
+
+---
+
+### ✨ أبرز المميزات
+
+1. **شامل لأي لغة أو مجال**: يدعم أي أبجدية أو تصنيف (عربي، ثانا، لاتيني، كيريلي، صيني) أو مجالات كشف الكائنات العامة (مركبات، فحص عيوب صناعية، صور طبية) عبر ملف `classes.txt` بسيط.
+2. **توسيم تلقائي ذكي بموديلات YOLO**: إمكانية ربط أي موديل مدرب مسبقاً (`.pt` من YOLOv8 أو v9 أو v10 أو v11) لتوسيم مئات العناصر بضغطة زر واحدة.
+3. **دعم الوثائق والمخطوطات عالية الكثافة (`max_det = 1500`)**: مهيأ للتعامل مع صفحات الكتب والمخطوطات المليئة بالحروف والتشكيل دون قص النتائج أو حدود مصطنعة.
+4. **أداة يد احترافية وسلسة (Hand / Pan)**:
+   - **اضغط مطولاً على مسطرة المسافة (`Space`) أو حرف (`H`)** وأنت في أي أداة لتحريك الصفحة بحرية، وبمجرد رفع إصبعك تعود لأداتك السابقة فوراً!
+   - إمكانية التحريك المباشر عبر **السحب بالزر الأيمن للماوس** أو **زر عجلة الماوس الأوسط**.
+5. **حزمة اختصارات تكبير وتصغير كاملة (Zoom)**:
+   - `+` أو `=` للتكبير.
+   - `-` أو `_` للتصغير.
+   - `0` أو `F` لملائمة الصفحة مع الشاشة بالكامل.
+   - `1` لعرض الحجم الطبيعي 100%.
+   - **عجلة الماوس**: تقريب وتصغير سلس موجه نحو مكان مؤشر الفأرة بدقة.
+   - **النقر المزدوج (Double Click)**: تكبير سريع لمنطقة النقر، و `Shift + Double Click` للتصغير.
+6. **دوران الصورة مع تحويل رياضي تلقائي للإحداثيات**:
+   - إمكانية تدوير الصورة 90 درجة مع وبدون عقارب الساعة.
+   - يقوم الاستوديو بإعادة حساب إحداثيات كافة المربعات السابقة رياضياً لتطابق الدوران الجديد دون فقدان أي توسيم.
+7. **قص الصور مع الحفاظ على الإحداثيات (Crop)**: التخلص من هوامش الماسح الضوئي مع إزاحة المربعات تلقائياً.
+8. **فلاتر تحسين الصور والمخطوطات**: تحسين التباين التكيفي (CLAHE)، الثنائية (Otsu Binarization)، زيادة الحدة، وتقليل الضوضاء.
+9. **تحديد متعدد بالمستطيل (Marquee Selection)**: سحب مستطيل فوق سطر أو فقرة كاملة لتحديد عشرات الصناديق في لحظة وتعديل صنفها أو حذفها دفعة واحدة.
+10. **تصدير قياسي بصيغة YOLO**: جاهز للتدريب المباشر مع تقسيم البيانات (تدريب/تحقق/اختبار) وتوليد ملف `data.yaml` تلقائياً.
+11. **لا يتطلب Node.js للمستخدم**: واجهة الويب مدمجة ومبنية مسبقاً، كل ما تحتاجه هو لغة Python فقط!
+
+---
+
+### 🚀 خطوات التثبيت والتشغيل السريع
+
+#### المتطلبات الأساسية
+- تثبيت **Python 3.9** أو أحدث.
+- (اختياري) بطاقة شاشة NVIDIA تدعم CUDA لتسريع الاستدلال، ويعمل بكفاءة تامة على المعالج (CPU).
+
+#### 1. تنزيل المستودع (Clone)
+```bash
+git clone https://github.com/AWNO-1/Universal_Annotation_Studio.git
+cd Universal_Annotation_Studio
+```
+
+#### 2. تثبيت المكتبات المطلوبة
+```bash
+pip install -r backend/requirements.txt
+```
+
+#### 3. تشغيل الاستوديو
+- **على نظام ويندوز (Windows)**: انقر مرتين على الملف `run.bat` أو نفذ في الطرفية:
+```cmd
+run.bat
+```
+- **على أنظمة لينكس أو ماك (Linux / macOS)**:
+```bash
+python run.py
+```
+
+افتح المتصفح على الرابط:
+👉 **`http://127.0.0.1:8000`**
+
+---
+
+### ⌨️ جدول أهم اختصارات لوحة المفاتيح
+
+| الاختصار | الوظيفة | الوصف |
+| :--- | :--- | :--- |
+| **`V`** | **أداة التحديد (Select)** | النقر لتحديد مربع، أو السحب لتحديد عدة مربعات معاً |
+| **`R`** | **أداة رسم المربعات (Add Box)** | النقر والسحب لرسم مربع جديد |
+| **الضغط المطول على `Space` أو `H`** | **أداة اليد المؤقتة (Hand / Pan)** | التحريك المؤقت للصفحة والعودة للأداة السابقة فور الإفلات |
+| **السحب بالزر الأيمن للماوس** | **تحريك الصفحة (Pan)** | سحب الصفحة بالماوس مباشرة دون كيبورد |
+| **`+` / `=` / `Ctrl + +`** | **تكبير (Zoom In)** | تكبير الصورة نحو مركز الشاشة |
+| **`-` / `_` / `Ctrl + -`** | **تصغير (Zoom Out)** | تصغير الصورة |
+| **`0` أو حرف `F`** | **ملائمة الشاشة (Fit Screen)** | عرض الصفحة كاملة في الشاشة |
+| **`1`** | **100% Zoom** | عرض بالحجم الفعلي للصورة |
+| **عجلة الماوس** | **تقريب نحو المؤشر** | تقريب وتصغير سلس مباشر عند مؤشر الفأرة |
+| **نقر مزدوج (Double Click)** | **تكبير سريع** | تكبير نحو المنطقة المنقورة (`Shift + Double Click` للتصغير) |
+| **`C`** | **أداة القص (Crop)** | اقتصاص هوامش الصورة مع الحفاظ على التوسيمات |
+| **`Delete` أو `Backspace`** | **حذف المربعات** | حذف كافة المربعات المحددة حالياً |
+| **`Ctrl + Z`** | **تراجع (Undo)** | التراجع عن آخر تعديل |
+| **`Ctrl + Y`** | **إعادة (Redo)** | إعادة تطبيق التعديل المتراجع عنه |
+| **`A` / `D`** | **مراجعة الأصناف** | الانتقال بين الأصناف لمراجعتها صنفاً صنفاً |
+| **`Esc`** | **إلغاء التحديد** | إلغاء تحديد المربعات أو إلغاء وضع القص |
+
+</div>
+
+---
+
 ## 📄 License
-Distributed under the **MIT License**. See `LICENSE` for more information.
+This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
+
+---
+
+<div align="center">
+Made with ❤️ for Researchers, Historians, and Computer Vision Engineers.
+</div>
