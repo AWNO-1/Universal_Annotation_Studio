@@ -65,7 +65,9 @@ export default function AnnotationCanvas() {
   const [isDraggingCrop, setIsDraggingCrop] = useState(false);
   const [cropResizeHandle, setCropResizeHandle] = useState(null);
   const [mouseImgCoords, setMouseImgCoords] = useState({ x: 0, y: 0 });
-  const [spacePressed, setSpacePressed] = useState(false);
+  const [isHandKeyHeld, setIsHandKeyHeld] = useState(false);
+  const isHandKeyHeldRef = useRef(false);
+  const isRightPanningRef = useRef(false);
 
   // Load image object whenever currentImage or imageTimestamp changes
   useEffect(() => {
@@ -97,14 +99,21 @@ export default function AnnotationCanvas() {
     };
   }, [currentImage?.id, imageTimestamp]);
 
-  // Spacebar and Delete key tracking
+  // Hand mode shortcut (Hold Space or H), Delete key, and Escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.code === 'Space' && !spacePressed && e.target.tagName !== 'INPUT') {
-        e.preventDefault();
-        setSpacePressed(true);
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable) {
+        return;
       }
-      if ((e.key === 'Delete' || e.key === 'Backspace') && selectedBoxIds.size > 0 && !isCropMode && e.target.tagName !== 'INPUT') {
+
+      // Spacebar or 'H' key held down activates temporary Hand / Pan mode
+      if ((e.code === 'Space' || e.key === 'h' || e.key === 'H') && !isHandKeyHeldRef.current) {
+        e.preventDefault();
+        isHandKeyHeldRef.current = true;
+        setIsHandKeyHeld(true);
+      }
+
+      if ((e.key === 'Delete' || e.key === 'Backspace') && selectedBoxIds.size > 0 && !isCropMode) {
         e.preventDefault();
         deleteSelectedAnnotations();
       }
@@ -115,19 +124,29 @@ export default function AnnotationCanvas() {
     };
 
     const handleKeyUp = (e) => {
-      if (e.code === 'Space') {
-        setSpacePressed(false);
+      if (e.code === 'Space' || e.key === 'h' || e.key === 'H') {
+        isHandKeyHeldRef.current = false;
+        setIsHandKeyHeld(false);
         setIsPanning(false);
       }
     };
 
+    const handleBlur = () => {
+      isHandKeyHeldRef.current = false;
+      setIsHandKeyHeld(false);
+      setIsPanning(false);
+    };
+
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', handleBlur);
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
       window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', handleBlur);
     };
-  }, [spacePressed, selectedBoxIds, deleteSelectedAnnotations, isCropMode]);
+  }, [selectedBoxIds, deleteSelectedAnnotations, isCropMode]);
+
 
   // Filter visible annotations
   const visibleAnnotations = annotations.filter(ann => {
@@ -362,13 +381,22 @@ export default function AnnotationCanvas() {
 
     const imgCoords = screenToImageCoords(e.clientX, e.clientY, rect, pan.x, pan.y, zoom);
 
-    if (e.button === 1 || spacePressed || activeTool === 'pan') {
+    // Pan mode activated by:
+    // 1) Spacebar or 'H' key held down
+    // 2) Middle mouse click (e.button === 1)
+    // 3) Right mouse drag (e.button === 2)
+    // 4) Hand / Pan tool active
+    if (e.button === 1 || e.button === 2 || isHandKeyHeldRef.current || activeTool === 'pan') {
+      if (e.button === 2) {
+        isRightPanningRef.current = true;
+      }
       setIsPanning(true);
       setPanStart({ x: e.clientX - pan.x, y: e.clientY - pan.y });
       return;
     }
 
     if (e.button !== 0) return;
+
 
     // Handle CROP MODE interactions
     if (isCropMode && cropRect) {
@@ -556,7 +584,10 @@ export default function AnnotationCanvas() {
 
   // Mouse Up
   const handleMouseUp = (e) => {
-    if (isPanning) setIsPanning(false);
+    if (isPanning) {
+      setIsPanning(false);
+      isRightPanningRef.current = false;
+    }
 
     if (isCropMode) {
       if (cropResizeHandle) setCropResizeHandle(null);
@@ -600,7 +631,8 @@ export default function AnnotationCanvas() {
   };
 
   const getCursorStyle = () => {
-    if (spacePressed || activeTool === 'pan' || isPanning) return 'grab';
+    if (isPanning) return 'grabbing';
+    if (isHandKeyHeld || activeTool === 'pan') return 'grab';
     if (isCropMode) {
       if (cropResizeHandle) return 'crosshair';
       if (isDraggingCrop) return 'move';
@@ -623,7 +655,9 @@ export default function AnnotationCanvas() {
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}
+      onContextMenu={(e) => e.preventDefault()}
     >
+
       <canvas 
         ref={canvasRef} 
         className="w-full h-full block" 

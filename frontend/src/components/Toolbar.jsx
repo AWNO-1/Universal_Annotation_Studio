@@ -88,7 +88,7 @@ export default function Toolbar() {
                 ? 'bg-blue-600 text-white font-medium shadow'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
-            title="Select & Move Tool (V / Click & Drag area to select multiple)"
+            title="Select & Move Tool (V) • Tip: Hold Space or H anytime to Pan"
           >
             <MousePointer size={13} />
             <span>Select (V)</span>
@@ -101,7 +101,7 @@ export default function Toolbar() {
                 ? 'bg-blue-600 text-white font-medium shadow'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
-            title="Add Box Tool (R)"
+            title="Add Box Tool (R) • Tip: Hold Space or H anytime to Pan"
           >
             <SquareDashed size={13} />
             <span>Add Box (R)</span>
@@ -114,11 +114,12 @@ export default function Toolbar() {
                 ? 'bg-blue-600 text-white font-medium shadow'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
-            title="Pan Tool (H / Space + Drag)"
+            title="Pan / Hand Tool (H) • Tip: Hold Space or H key to pan without switching tools"
           >
             <Hand size={13} />
             <span>Pan (H)</span>
           </button>
+
 
           {/* Crop Tool Button */}
           <button
