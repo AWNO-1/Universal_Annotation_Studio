@@ -8,8 +8,10 @@
 ![Ultralytics](https://img.shields.io/badge/Ultralytics_YOLO-v8_/_v9_/_v10_/_v11-00FFFF?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/100%25_Offline-Local_First-success?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
+[![Author](https://img.shields.io/badge/Author-Awab%20Al--Nozili%20(AWNO--1)-0078D4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AWNO-1)
 
 **A high-performance, 100% offline, local-first annotation and AI pre-labeling studio built for document OCR, historical manuscripts, dense text, and custom YOLO object detection datasets.**
+
 
 [English](#-english-documentation) • [دليل الاستخدام بالعربية](#-دليل-الاستخدام-بالعربية)
 
@@ -222,7 +224,22 @@ Universal_Annotation_Studio/
 
 ---
 
+## 👤 Author & Credits
+
+**Universal YOLO Annotation Studio** was conceptualized, designed, and developed by:
+
+- **Lead Developer & Creator**: **Awab Al-Nozili (أواب النزيلي)**
+- **GitHub**: [@AWNO-1](https://github.com/AWNO-1)
+- **Repository**: [https://github.com/AWNO-1/Universal_Annotation_Studio](https://github.com/AWNO-1/Universal_Annotation_Studio)
+
+### 📄 Copyright
+Copyright © 2026 **Awab Al-Nozili (أواب النزيلي)**. All rights reserved.  
+This project is open-source under the [MIT License](LICENSE).
+
+---
+
 <br>
+
 
 ## 🌍 دليل الاستخدام بالعربية
 
@@ -314,6 +331,20 @@ python run.py
 | **`A` / `D`** | **مراجعة الأصناف** | الانتقال بين الأصناف لمراجعتها صنفاً صنفاً |
 | **`Esc`** | **إلغاء التحديد** | إلغاء تحديد المربعات أو إلغاء وضع القص |
 
+---
+
+### 👤 المؤلف وحقوق الملكية
+
+تم تطوير وتصميم **استوديو التوسيم الشامل (Universal YOLO Annotation Studio)** بواسطة:
+
+- **المطور والمؤلف**: **أواب النزيلي (Awab Al-Nozili)**
+- **حساب جيتهوب (GitHub)**: [@AWNO-1](https://github.com/AWNO-1)
+- **المستودع الرسمي**: [https://github.com/AWNO-1/Universal_Annotation_Studio](https://github.com/AWNO-1/Universal_Annotation_Studio)
+
+#### 📄 الحقوق والرخصة:
+جميع الحقوق محفوظة © 2026 **أواب النزيلي (Awab Al-Nozili)**.  
+هذا المشروع مفتوح المصدر ومتاح للجميع تحت ترخيص **[MIT License](LICENSE)**.
+
 </div>
 
 ---
@@ -324,5 +355,8 @@ This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for d
 ---
 
 <div align="center">
-Made with ❤️ for Researchers, Historians, and Computer Vision Engineers.
+Designed & Developed with ❤️ by <b><a href="https://github.com/AWNO-1">Awab Al-Nozili (أواب النزيلي)</a></b>
+<br>
+Made for Researchers, Historians, and Computer Vision Engineers.
 </div>
+
